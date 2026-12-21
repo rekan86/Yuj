@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6757d9">
+  <title>Math Graphing Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-icon">ƒx</span><div><strong>MathSpace</strong><small>Graphing practice</small></div></div>
+      <div class="nav-label">LEARNING</div>
+      <button class="nav-item active" data-section="dashboard"><span>⌂</span> Dashboard</button>
+      <button class="nav-item" data-section="linear"><span>／</span> Linear functions</button>
+      <button class="nav-item" data-section="quadratic"><span>⌁</span> Quadratic functions</button>
+      <div class="sidebar-bottom">
+        <div class="progress-card"><div class="progress-title">Your progress</div><div class="progress-number" id="sideScore">0 <small>correct</small></div><div class="progress-track"><i id="sideProgress"></i></div><small id="sideAccuracy">Start your first question</small></div>
+        <button class="nav-item" id="themeToggle"><span>◐</span> Toggle theme</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><button class="mobile-menu" id="menuToggle">☰</button><div><div class="eyebrow">MATHEMATICS • PRACTICE STUDIO</div><h1 id="pageTitle">Welcome to MathSpace</h1></div><div class="top-stats"><span class="stat-pill">✓ <b id="totalCorrect">0</b> correct</span><span class="stat-pill">◎ <b id="totalAttempted">0</b> checked</span></div></header>
+
+      <section id="dashboardView" class="view">
+        <div class="hero"><div><span class="tag">LEARN BY DOING</span><h2>Understand functions.<br><em>Master the graph.</em></h2><p>Practice equations, complete value tables, and explore how functions behave on the coordinate plane.</p><button class="primary-btn" data-go="linear">Start practicing <span>→</span></button></div><div class="hero-art"><div class="mini-axis"><span class="axis-x"></span><span class="axis-y"></span><svg viewBox="0 0 250 180"><path d="M20 150 L220 25" class="line-art"/><path d="M25 25 Q120 220 220 25" class="curve-art"/></svg><b>y = f(x)</b></div></div></div>
+        <div class="section-heading"><div><span class="eyebrow">CHOOSE A TOPIC</span><h2>What would you like to practice?</h2></div></div>
+        <div class="topic-grid">
+          <article class="topic-card linear-card"><div class="topic-icon">／</div><span class="tag">STRAIGHT LINES</span><h3>Linear Functions</h3><p>Explore slope, intercepts, tables, and straight-line graphs.</p><div class="topic-meta"><span>3 difficulty levels</span><button data-go="linear">Practice →</button></div></article>
+          <article class="topic-card quadratic-card"><div class="topic-icon">⌁</div><span class="tag">PARABOLAS</span><h3>Quadratic Functions</h3><p>Discover vertices, symmetry, roots, and parabolic curves.</p><div class="topic-meta"><span>3 difficulty levels</span><button data-go="quadratic">Practice →</button></div></article>
+        </div>
+        <div class="tip-banner"><span>✦</span><div><strong>Study tip</strong><p>Calculate the table first. Then use the points to understand the shape of the graph.</p></div></div>
+      </section>
+
+      <section id="practiceView" class="view hidden">
+        <div class="practice-toolbar"><div><span class="eyebrow" id="topicEyebrow">LINEAR FUNCTIONS</span><h2 id="topicTitle">Find the missing values</h2></div><div class="toolbar-actions"><label class="select-label">Difficulty<select id="difficulty"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label><button class="secondary-btn" id="moreQuestion">↻ More question</button></div></div>
+        <div class="question-card"><div class="question-top"><div><span class="tag" id="questionType">LINEAR</span><h3 id="questionPrompt">Complete the table for the function:</h3></div><div class="equation" id="equation">y = 2x + 3</div></div><p class="muted" id="questionHint">Substitute each x-value into the equation.</p></div>
+        <div class="work-grid">
+          <div class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">STEP 1</span><h3>Complete the table</h3></div><span class="small-badge">Your answers</span></div><div class="table-wrap"><table id="valueTable"><thead><tr><th>x</th><th>y</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+            <div class="panel-heading subheading"><div><span class="eyebrow">STEP 2</span><h3 id="featuresTitle">Identify the features</h3></div></div><div class="answer-grid" id="featureInputs"></div>
+          </div>
+          <div class="panel graph-panel"><div class="panel-heading"><div><span class="eyebrow">STEP 3</span><h3>Coordinate plane</h3></div><span class="graph-legend"><i id="legendDot"></i><span id="legendText">Linear graph</span></span></div><canvas id="graphCanvas" width="650" height="500" aria-label="Coordinate graph"></canvas><div class="graph-note">The graph preview updates when you check your answers.</div></div>
+        </div>
+        <div class="bottom-actions"><div class="score-inline" id="feedback">Complete the table and feature questions, then check your work.</div><button class="primary-btn" id="checkAnswers">Check answers <span>✓</span></button></div>
+        <div class="explanation panel hidden" id="explanation"><div class="panel-heading"><div><span class="eyebrow">LEARN FROM THE ANSWERS</span><h3>Step-by-step solution</h3></div><span class="score-chip" id="scoreChip">Score: 0</span></div><div id="solutionText"></div></div>
+      </section>
+      <footer>MathSpace • Practice makes progress <span>Made for curious mathematicians</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
